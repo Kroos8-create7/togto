@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Profil auf BeToo</title>
+<meta property="og:title" content="Füg mich auf BeToo hinzu">
+<meta property="og:description" content="Zu zweit filmen, egal wo ihr seid.">
+<meta property="og:image" content="https://kroos8-create7.github.io/togto/logo.png">
+<style>
+:root{color-scheme:dark}
+body{margin:0;min-height:100svh;display:flex;align-items:center;justify-content:center;background:#000;color:#fff;font:600 16px/1.45 -apple-system,system-ui,sans-serif}
+main{width:100%;max-width:340px;padding:24px;text-align:center}
+img{width:104px;height:104px;border-radius:24px}h1{font-size:25px;line-height:1.25;margin:22px 0 24px}
+a{color:inherit}.knopf{display:block;margin-top:12px;padding:16px;border-radius:16px;background:#fff;color:#000;font-weight:800;text-decoration:none}
+.zwei{background:#171719;color:#fff}[hidden]{display:none}p{color:#8e8e93}footer{margin-top:36px;color:#8e8e93;font-size:13px}
+</style>
+</head>
+<body>
+<main>
+<img src="logo.png" alt="BeToo">
+<h1>Füg mich auf BeToo hinzu</h1>
+<a class="knopf" id="oeffnen" href="screnapp://">In BeToo öffnen</a>
+<a class="knopf zwei" data-system="iPhone" href="https://apps.apple.com/app/id6853654057">BeToo für iPhone laden</a>
+<p id="neu">Neu hier? Lade BeToo, melde dich an und tippe dann noch mal auf den Link.</p>
+<p id="bald" hidden>Du hast BeToo noch nicht? Bald kannst du die App hier laden.</p>
+<footer><a href="datenschutz.html">Datenschutz</a> · <a href="impressum.html">Impressum</a></footer>
+</main>
+<script>
+var id = (location.search.match(/[?&]id=([0-9a-f-]{36})(?:&|$)/i) || [])[1];
+if (id) document.getElementById('oeffnen').href = 'screnapp://profile?userId=' + id;
+// Am Handy nur den passenden Store zeigen
+var geraet = /Android/.test(navigator.userAgent) ? 'Android' : /iPhone|iPad|iPod/.test(navigator.userAgent) ? 'iPhone' : '';
+if (geraet) {
+  var passt = false;
+  document.querySelectorAll('[data-system]').forEach(function (knopf) {
+    knopf.hidden = knopf.dataset.system !== geraet;
+    if (!knopf.hidden) passt = true;
+  });
+  document.getElementById('neu').hidden = !passt;
+  document.getElementById('bald').hidden = passt;
+}
+</script>
+</body>
+</html>
